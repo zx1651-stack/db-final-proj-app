@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set title = "Burn Shares" %}
+{% block content %}
+<h1>Burn Shares</h1>
+<section>
+    <p>Sender Account ID: {{ data["account_id"] }}</p>
+    <p>Currency: {{ data["currency_code"] }} - {{ data["currency_name"] }}</p>
+    <p>Country: {{ data["country_name"] }}</p>
+    <p>Current Balance: {{ money(data["balance"]) }}</p>
+    <p>Receiver Account: None</p>
+</section>
+{% if message %}
+<div class="message">{{ message }}</div>
+{% endif %}
+<form method="post">
+    <label>Amount <input name="amount" type="number" step="1" min="100" required></label>
+    <button type="submit">Burn Shares</button>
+</form>
+<div class="actions">
+    <a class="button secondary" href="/account/{{ data['account_id'] }}">Back</a>
+</div>
+{% endblock %}

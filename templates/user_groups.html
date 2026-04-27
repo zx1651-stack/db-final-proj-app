@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% set title = "My Groups" %}
+{% block content %}
+<h1>My Groups</h1>
+<h2>Groups I Represent</h2>
+<table>
+    <tr><th>Group ID</th><th>Name</th><th>Stock Currency</th><th>Total Share</th><th>My Share</th><th>Ownership %</th></tr>
+    {% for row in represented %}
+        <tr class="click-row" onclick="window.location='/group/{{ row[0] }}'">
+            <td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ money(row[3]) }}</td><td>{{ money(row[4]) }}</td><td>{{ money(row[5]) }}</td>
+        </tr>
+    {% endfor %}
+</table>
+<h2>Groups I Am A Member Of</h2>
+<table>
+    <tr><th>Group ID</th><th>Name</th><th>Stock Currency</th><th>Total Share</th><th>My Share</th><th>Ownership %</th></tr>
+    {% for row in member %}
+        <tr class="click-row" onclick="window.location='/group/{{ row[0] }}'">
+            <td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ money(row[3]) }}</td><td>{{ money(row[4]) }}</td><td>{{ money(row[5]) }}</td>
+        </tr>
+    {% endfor %}
+</table>
+<div class="actions">
+    <a class="button" href="/user/groups/new">Create New Group</a>
+    <a class="button secondary" href="/user/dashboard">Back</a>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% set title = "User Login" %}
+{% block content %}
+<h1>User Login</h1>
+<form method="post">
+    <label>User ID <input name="user_id" type="number" required></label>
+    <label>Password <input name="password" type="password" required></label>
+    <button type="submit">Login</button>
+</form>
+<div class="actions">
+    <a class="button" href="/user/register">Register New User</a>
+    <a class="button secondary" href="/">Back</a>
+</div>
+{% endblock %}

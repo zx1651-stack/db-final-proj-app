@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% set title = "History And Current Status" %}
+{% block content %}
+<h1>{{ owner_type }} History And Current Status</h1>
+{% if user %}
+    <section>
+        <p>User ID: {{ user[0] }}</p>
+        <p>Name: {{ user[1] }} {{ user[2] }}</p>
+        <p>Total Transaction Volume In Base: {{ money(user[3]) }}</p>
+    </section>
+{% endif %}
+{% if group %}
+    <section>
+        <p>Group ID: {{ group[0] }}</p>
+        <p>Group Name: {{ group[1] }}</p>
+        <p>Stock Currency Code: {{ group[2] }}</p>
+        <p>Representative User ID: {{ group[3] }}</p>
+        <p>Total Share: {{ money(group[4]) }}</p>
+    </section>
+{% endif %}
+<h2>Current Account Status</h2>
+{% for data in accounts %}
+    <section class="status-block">
+        <p>Account ID: {{ data["account_id"] }}</p>
+        <p>Owner: {{ data["owner_label"] }}</p>
+        <p>Country: {{ data["country_name"] }}</p>
+        <p>Currency: {{ data["currency_code"] }} - {{ data["currency_name"] }}</p>
+        <p>Balance: {{ money(data["balance"]) }}</p>
+        <p>Estimated Value In Base: {{ money(data["estimated_value"]) }}</p>
+        {% if data["currency_type"] == "GROUP_SHARE" %}
+            {% if data["cycle_detected"] %}
+                <p>Tree expansion not supported because cross ownership was detected.</p>
+            {% else %}
+                {% for line in data["tree_lines"] %}
+                    <pre>{{ line }}</pre>
+                {% endfor %}
+            {% endif %}
+        {% endif %}
+    </section>
+{% endfor %}
+<p>Estimated Net Asset Value In Base: {{ money(total_value) }}</p>
+<h2>Related Transactions</h2>
+{% include "transaction_table_only.html" %}
+<div class="actions">
+    <a class="button secondary" href="{{ back_url }}">Back</a>
+</div>
+{% endblock %}

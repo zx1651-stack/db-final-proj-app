@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set title = "User Dashboard" %}
+{% block content %}
+<h1>User Dashboard</h1>
+<section>
+    <p>User ID: {{ user[0] }}</p>
+    <p>Name: {{ user[1] }} {{ user[2] }}</p>
+    <p>Total Transaction Volume In Base: {{ money(user[3]) }}</p>
+</section>
+<div class="actions">
+    <a class="button" href="/user/accounts">My Accounts</a>
+    <a class="button" href="/user/groups">My Groups</a>
+    <a class="button" href="/user/status">User History And Current Status</a>
+    <a class="button" href="/user/password">Change Password</a>
+    <a class="button secondary" href="/logout">Logout</a>
+</div>
+{% endblock %}

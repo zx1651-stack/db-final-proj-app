@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set title = "Account Detail" %}
+{% block content %}
+<h1>Account Detail / Balance Detail</h1>
+<section>
+    <p>Account ID: {{ data["account_id"] }}</p>
+    <p>Owner: {{ data["owner_label"] }}</p>
+    <p>Country: {{ data["country_name"] }}</p>
+    <p>Currency Code: {{ data["currency_code"] }}</p>
+    <p>Currency Name: {{ data["currency_name"] }}</p>
+    <p>Currency Type: {{ data["currency_type"] }}</p>
+    <p>Balance: {{ money(data["balance"]) }}</p>
+    <p>Estimated Value In Base: {{ money(data["estimated_value"]) }}</p>
+</section>
+{% if data["currency_type"] == "GROUP_SHARE" %}
+    <section>
+        <h2>Underlying Asset Tree</h2>
+        {% if data["cycle_detected"] %}
+            <p>Tree expansion not supported because cross ownership was detected.</p>
+        {% else %}
+            {% for line in data["tree_lines"] %}
+                <pre>{{ line }}</pre>
+            {% endfor %}
+        {% endif %}
+    </section>
+{% endif %}
+<div class="actions">
+    {% if can_transfer %}
+        <a class="button" href="/account/{{ data['account_id'] }}/transfer">Pay / Transfer</a>
+        {% if data["currency_type"] == "GROUP_SHARE" %}
+            <a class="button" href="/account/{{ data['account_id'] }}/burn">Burn Shares</a>
+        {% endif %}
+    {% endif %}
+    <a class="button" href="/account/{{ data['account_id'] }}/transactions">View Account Transaction History</a>
+    <a class="button secondary" href="/user/dashboard">Back</a>
+</div>
+{% endblock %}

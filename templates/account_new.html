@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% set title = "Create Account" %}
+{% block content %}
+<h1>Create Account</h1>
+<form method="post">
+    <label>Currency Code
+        <input name="currency_code" list="currency-options" required>
+    </label>
+    <datalist id="currency-options">
+        {% for row in currencies %}
+            <option value="{{ row[0] }}">
+        {% endfor %}
+    </datalist>
+    <label>Country Name
+        <input name="country_name" list="country-options" required>
+    </label>
+    <datalist id="country-options">
+        {% for row in countries %}
+            <option value="{{ row[0] }}">
+        {% endfor %}
+    </datalist>
+    <button type="submit">Create Account</button>
+</form>
+<div class="actions">
+    {% if group_id %}
+        <a class="button secondary" href="/group/{{ group_id }}">Back</a>
+    {% else %}
+        <a class="button secondary" href="/user/accounts">Back</a>
+    {% endif %}
+</div>
+{% endblock %}

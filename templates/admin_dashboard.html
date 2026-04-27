@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% set title = "Administrator Dashboard" %}
+{% block content %}
+<h1>Administrator Dashboard</h1>
+<p>Admin ID: {{ admin_id }}</p>
+<div class="actions">
+    <a class="button" href="/admin/transactions">All Transactions</a>
+    <a class="button" href="/admin/currencies">Manage Currencies</a>
+    <a class="button" href="/admin/countries">Manage Countries</a>
+    <a class="button" href="/admin/geo-fees">Manage Geo Fee Rules</a>
+    <a class="button" href="/admin/volume-tiers">Manage Volume Tiers</a>
+    <a class="button secondary" href="/logout">Logout</a>
+</div>
+{% endblock %}

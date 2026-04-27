@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% set title = "My Accounts" %}
+{% block content %}
+<h1>My Accounts</h1>
+<table>
+    <tr><th>Account ID</th><th>Currency</th><th>Country</th><th>Balance</th></tr>
+    {% for row in rows %}
+        <tr class="click-row" onclick="window.location='/account/{{ row[0] }}'">
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ money(row[3]) }}</td>
+        </tr>
+    {% endfor %}
+</table>
+<div class="actions">
+    <a class="button" href="/user/accounts/new">Create New Account</a>
+    <a class="button secondary" href="/user/dashboard">Back</a>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% set title = title %}
+{% block content %}
+<h1>{{ title }}</h1>
+<table>
+    <tr>
+        <th>TX ID</th><th>Type</th><th>Sender Account</th><th>Receiver Account</th><th>Sender Country</th><th>Receiver Country</th><th>Currency</th><th>Amount</th><th>Exchange Rate At TX</th><th>Timestamp</th><th>Geo Fixed Fee In Base</th><th>Volume Fee Rate</th><th>Outgoing Tax Rate</th><th>Incoming Tax Rate</th><th>Total Tax Deduction</th><th>Total Fee Deduction</th>
+    </tr>
+    {% for row in rows %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>{{ row[6] }}</td>
+            <td>{{ money(row[7]) }}</td>
+            <td>{{ row[8] }}</td>
+            <td>{{ row[9] }}</td>
+            <td>{{ money(row[10]) }}</td>
+            <td>{{ row[11] }}</td>
+            <td>{{ row[12] }}</td>
+            <td>{{ row[13] }}</td>
+            <td>{{ money(row[14]) }}</td>
+            <td>{{ money(row[15]) }}</td>
+        </tr>
+    {% endfor %}
+</table>
+<div class="actions">
+    <a class="button secondary" href="{{ back_url }}">Back</a>
+</div>
+{% endblock %}

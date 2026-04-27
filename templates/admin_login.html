@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% set title = "Administrator Login" %}
+{% block content %}
+<h1>Administrator Login</h1>
+<form method="post">
+    <label>Admin ID <input name="admin_id" type="number" required></label>
+    <label>Password <input name="password" type="password" required></label>
+    <button type="submit">Login</button>
+</form>
+<div class="actions">
+    <a class="button secondary" href="/">Back</a>
+</div>
+{% endblock %}

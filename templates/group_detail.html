@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set title = "Group Detail" %}
+{% block content %}
+<h1>Group Detail</h1>
+<section>
+    <p>Group ID: {{ group[0] }}</p>
+    <p>Group Name: {{ group[1] }}</p>
+    <p>Stock Currency Code: {{ group[2] }}</p>
+    <p>Representative User ID: {{ group[3] }}</p>
+    <p>Total Share: {{ money(group[4]) }}</p>
+</section>
+<h2>Group Accounts</h2>
+<table>
+    <tr><th>Account ID</th><th>Currency</th><th>Country</th><th>Balance</th></tr>
+    {% for row in accounts %}
+        <tr class="click-row" onclick="window.location='/account/{{ row[0] }}'">
+            <td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ money(row[3]) }}</td>
+        </tr>
+    {% endfor %}
+</table>
+<div class="actions">
+    {% if representative %}
+        <a class="button" href="/group/{{ group[0] }}/accounts/new">Create Group Account</a>
+    {% endif %}
+    <a class="button" href="/group/{{ group[0] }}/members">View Ownership / Members</a>
+    <a class="button" href="/group/{{ group[0] }}/status">Group History And Current Status</a>
+    <a class="button secondary" href="/user/groups">Back</a>
+</div>
+{% endblock %}

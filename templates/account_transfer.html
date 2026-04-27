@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% set title = "Pay / Transfer" %}
+{% block content %}
+<h1>Pay / Transfer</h1>
+<section>
+    <p>Sender Account ID: {{ data["account_id"] }}</p>
+    <p>Sender Currency: {{ data["currency_code"] }}</p>
+    <p>Sender Country: {{ data["country_name"] }}</p>
+    <p>Current Balance: {{ money(data["balance"]) }}</p>
+</section>
+{% if message %}
+<div class="message">{{ message }}</div>
+{% endif %}
+<form method="post">
+    <label>Receiver Account ID
+        <input name="receiver_account_id" list="account-options" required>
+    </label>
+    <datalist id="account-options">
+        {% for row in accounts %}
+            <option value="{{ row[0] }}">{{ row[3] }} | {{ row[4] }} | balance {{ money(row[5]) }}</option>
+        {% endfor %}
+    </datalist>
+    {% if data["currency_type"] == "GROUP_SHARE" %}
+        <label>Amount <input name="amount" type="number" step="1" min="100" required></label>
+    {% else %}
+        <label>Amount <input name="amount" type="number" step="0.01" min="0.01" required></label>
+    {% endif %}
+    <button type="submit">Submit Payment</button>
+</form>
+<div class="actions">
+    <a class="button secondary" href="/account/{{ data['account_id'] }}">Back</a>
+</div>
+{% endblock %}

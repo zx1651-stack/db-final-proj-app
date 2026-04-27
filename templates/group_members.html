@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set title = "Group Members" %}
+{% block content %}
+<h1>Group Ownership / Members</h1>
+<h2>User Members</h2>
+<table>
+    <tr><th>User ID</th><th>First Name</th><th>Last Name</th><th>Share Count</th><th>Ownership %</th></tr>
+    {% for row in user_members %}
+        <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ money(row[3]) }}</td><td>{{ money(row[4]) }}</td></tr>
+    {% endfor %}
+</table>
+<h2>Group Members</h2>
+<table>
+    <tr><th>Group ID</th><th>Group Name</th><th>Share Count</th><th>Ownership %</th></tr>
+    {% for row in group_members %}
+        <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ money(row[2]) }}</td><td>{{ money(row[3]) }}</td></tr>
+    {% endfor %}
+</table>
+<div class="actions">
+    <a class="button secondary" href="/group/{{ owner_group_id }}">Back</a>
+</div>
+{% endblock %}

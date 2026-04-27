@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% set title = "Create Group" %}
+{% block content %}
+<h1>Create New Group</h1>
+<form method="post">
+    <label>Group Name <input name="group_name" required></label>
+    <label>Total Share <input name="total_share" type="number" step="1" required></label>
+    <button type="submit">Create Group</button>
+</form>
+<div class="actions">
+    <a class="button secondary" href="/user/groups">Back</a>
+</div>
+{% endblock %}
