@@ -1,59 +1,21 @@
-from pathlib import Path
-
+from scripts.sql_file_utils import execute_sql_file
 from scripts.init_db import main as init_db_main
 from scripts.seed_base_data import main as seed_base_data_main
 from scripts.check_counts import main as check_counts_main
 from scripts.db_utils import get_connection
+from apply_database_security import main as apply_database_security_main
 
 
 def run_sql_file(file_path):
     conn = get_connection()
     cursor = conn.cursor()
 
-    sql_text = Path(file_path).read_text(encoding="utf-8")
-
-    current_statement = []
-    delimiter = ";"
-
-    for raw_line in sql_text.splitlines():
-        line = raw_line.strip()
-
-        if line == "":
-            continue
-
-        if line.startswith("--"):
-            continue
-
-        if line.upper().startswith("USE "):
-            continue
-
-        if line.upper().startswith("DELIMITER "):
-            if len(current_statement) > 0:
-                statement = "\n".join(current_statement).strip()
-                if statement != "":
-                    cursor.execute(statement)
-                current_statement = []
-
-            delimiter = line.split()[1]
-            continue
-
-        current_statement.append(raw_line)
-
-        joined = "\n".join(current_statement).strip()
-        if joined.endswith(delimiter):
-            statement = joined[:-len(delimiter)].strip()
-            if statement != "":
-                cursor.execute(statement)
-            current_statement = []
-
-    if len(current_statement) > 0:
-        statement = "\n".join(current_statement).strip()
-        if statement != "":
-            cursor.execute(statement)
+    execute_sql_file(cursor, file_path)
 
     conn.commit()
     cursor.close()
     conn.close()
+
 
 
 def main():
@@ -74,6 +36,9 @@ def main():
 
     print("Step 6: check row counts")
     check_counts_main()
+
+    print("Step 7: apply database-level security")
+    apply_database_security_main()
 
     print("Database setup completed successfully.")
 

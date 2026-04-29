@@ -1,18 +1,9 @@
 import mysql.connector
 from pathlib import Path
-from scripts.db_config import DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
-
-
-def split_sql_statements(sql_text: str):
-    parts = sql_text.split(";")
-    statements = []
-
-    for part in parts:
-        statement = part.strip()
-        if statement != "":
-            statements.append(statement)
-
-    return statements
+from scripts.db_config import (
+    DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
+)
+from scripts.sql_file_utils import split_sql_statements
 
 
 def main():
@@ -33,10 +24,8 @@ def main():
 
     for statement in statements:
         upper_statement = statement.upper()
-        if not upper_statement.startswith("DROP DATABASE"):
-            if not upper_statement.startswith("CREATE DATABASE"):
-                if not upper_statement.startswith("USE "):
-                    cursor.execute(statement)
+        if not upper_statement.startswith("USE "):
+            cursor.execute(statement)
 
     conn.commit()
 

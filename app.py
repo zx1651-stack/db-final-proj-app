@@ -4,40 +4,52 @@ import os
 from flask import Flask, render_template, request, redirect, session
 
 from scripts.db_utils import get_connection
-from scripts.simple_tools import register_user
-from scripts.simple_tools import verify_user_login
-from scripts.simple_tools import change_user_password
-from scripts.simple_tools import verify_admin_login
-from scripts.simple_tools import create_currency
-from scripts.simple_tools import update_currency
-from scripts.simple_tools import delete_currency
-from scripts.simple_tools import list_currencies
-from scripts.simple_tools import upsert_country
-from scripts.simple_tools import delete_country
-from scripts.simple_tools import list_countries
-from scripts.simple_tools import set_geo_fee_rule
-from scripts.simple_tools import delete_geo_fee_rule
-from scripts.simple_tools import list_geo_fee_rules
-from scripts.simple_tools import set_volume_tier
-from scripts.simple_tools import delete_volume_tier
-from scripts.simple_tools import list_volume_tiers
-from scripts.group_tools import create_group_for_user
-from scripts.group_tools import list_represented_groups
-from scripts.group_tools import list_member_groups
-from scripts.group_tools import list_group_accounts
-from scripts.group_tools import list_group_user_members
-from scripts.group_tools import list_group_group_members
-from scripts.group_tools import get_group_stock_currency_code
-from scripts.transaction_tools import create_account
-from scripts.transaction_tools import list_user_accounts
-from scripts.transaction_tools import submit_transfer
-from scripts.transaction_tools import create_burn_transaction
-from scripts.transaction_tools import list_account_transactions
-from scripts.transaction_tools import list_all_transactions
-from scripts.transaction_tools import get_account_currency
-from scripts.transaction_tools import list_receiver_accounts_by_currency
-from scripts.account_info_tools import get_account_info_data
-from scripts.account_info_tools import compute_group_values
+
+from scripts.simple_tools import (
+    register_user,
+    verify_user_login,
+    change_user_password,
+    verify_admin_login,
+    create_currency,
+    update_currency,
+    delete_currency,
+    list_currencies,
+    upsert_country,
+    delete_country,
+    list_countries,
+    set_geo_fee_rule,
+    delete_geo_fee_rule,
+    list_geo_fee_rules,
+    set_volume_tier,
+    delete_volume_tier,
+    list_volume_tiers,
+)
+
+from scripts.group_tools import (
+    create_group_for_user,
+    list_represented_groups,
+    list_member_groups,
+    list_group_accounts,
+    list_group_user_members,
+    list_group_group_members,
+    get_group_stock_currency_code,
+)
+
+from scripts.transaction_tools import (
+    create_account,
+    list_user_accounts,
+    submit_transfer,
+    create_burn_transaction,
+    list_account_transactions,
+    list_all_transactions,
+    get_account_currency,
+    list_receiver_accounts_by_currency,
+)
+
+from scripts.account_info_tools import (
+    get_account_info_data,
+    compute_group_values,
+)
 
 
 app = Flask(__name__)

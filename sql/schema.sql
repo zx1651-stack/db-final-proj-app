@@ -1,7 +1,3 @@
-DROP DATABASE IF EXISTS milestone3_db;
-CREATE DATABASE milestone3_db;
-USE milestone3_db;
-
 DROP TABLE IF EXISTS Transactions;
 DROP TABLE IF EXISTS Volume_Tiers;
 DROP TABLE IF EXISTS Geo_Fee_Rules;

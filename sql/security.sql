@@ -20,10 +20,4 @@ GRANT SELECT
 ON milestone3_db.*
 TO 'finance_readonly'@'%';
 
-REVOKE CREATE, ALTER, DROP, INDEX, TRIGGER
-ON milestone3_db.*
-FROM 'finance_app'@'%';
 
-REVOKE INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, TRIGGER, EXECUTE
-ON milestone3_db.*
-FROM 'finance_readonly'@'%';
